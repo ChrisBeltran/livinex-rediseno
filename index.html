@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIVINEX | Colágenos Hidrolizados Naturlab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Barra superior fija -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <a href="index.html" class="brand">
+        <span class="brand-title">LIVINEX</span>
+        <span class="brand-subtitle">Suplementos Naturales</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <button id="btnAbrirCarrito" class="cart-btn" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6"/></svg> <span id="contadorCarrito" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cinta de confianza -->
+  <div class="trust-bar">
+    <span>⭐ Productos Originales Naturlab</span>
+    <span>•</span>
+    <span>Envíos Nacionales</span>
+    <span>•</span>
+    <span>Pagos por Nequi / Transferencia</span>
+  </div>
+
+  <!-- Hero compacto Mobile-First -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="hero-eyebrow">Línea Naturlab · Nutrideli</span>
+        <h1>Cuida tus articulaciones, piel y vitalidad con Naturlab</h1>
+        <p>Fórmulas especializadas de colágeno hidrolizado en presentaciones de 800 g y líneas bioactivas para tu rutina diaria.</p>
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn btn-primary">Ver Catálogo</a>
+          <a href="https://wa.me/573001234567?text=Hola%20LIVINEX%2C%20quisiera%20asesor%C3%ADa%20para%20elegir%20un%20col%C3%A1geno%20Naturlab." target="_blank" rel="noopener" class="btn btn-outline">Asesoría por WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="img/NUTRIDELI-COLAGENO-1.webp" alt="Tarro de colágeno hidrolizado Nutrideli" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo y Filtros -->
+  <main id="catalogo" class="container section">
+    <div class="catalog-header">
+      <div>
+        <h2>Catálogo de Colágenos</h2>
+        <p>Elige tu fórmula y pide directo por WhatsApp.</p>
+      </div>
+      <div class="filters" id="filtrosContainer">
+        <button class="filter-btn active" data-filtro="todos">Todos</button>
+        <button class="filter-btn" data-filtro="800g">Tarros 800 g</button>
+        <button class="filter-btn" data-filtro="especializada">Especializados</button>
+        <button class="filter-btn" data-filtro="stevia">Con Stevia</button>
+      </div>
+    </div>
+
+    <div id="gridProductos" class="products-grid">
+      <!-- Las tarjetas se renderizan desde js/app.js -->
+    </div>
+  </main>
+
+  <!-- Sección de beneficios / confianza -->
+  <section id="beneficios" class="benefits-section">
+    <div class="container benefits-grid">
+      <div class="benefit-card">
+        <h3>100% Originales</h3>
+        <p>Trabajamos directamente con referencias selladas de la línea Naturlab.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Sin complicaciones</h3>
+        <p>Arma tu carrito sin crear cuentas y confirma tu pedido directo por WhatsApp.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Asesoría personalizada</h3>
+        <p>¿No sabes si elegir Nutrideli, Sportive o Nutrigen.L? Te guiamos según tu objetivo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contacto" class="footer">
+    <div class="container footer-content">
+      <p><strong>LIVINEX</strong> — Bienestar & Suplementos Naturales</p>
+      <p class="disclaimer">Los suplementos alimenticios no reemplazan una alimentación balanceada ni constituyen diagnóstico o tratamiento médico.</p>
+    </div>
+  </footer>
+
+  <!-- Fondo oscuro del carrito -->
+  <div id="cartOverlay" class="cart-overlay"></div>
+
+  <!-- Panel lateral del carrito (Drawer) -->
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Tu Carrito (<span id="contadorDrawer">0</span>)</h3>
+      <button id="btnCerrarCarrito" class="close-btn" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+      <!-- Ítems del carrito -->
+    </div>
+
+    <div id="cartFooter" class="cart-footer">
+      <form id="checkoutForm" class="checkout-form">
+        <h4>Datos para tu pedido</h4>
+        <input type="text" id="clienteNombre" placeholder="Tu nombre completo" required />
+        <input type="text" id="clienteDireccion" placeholder="Ciudad y dirección de entrega" required />
+        <select id="clientePago" required>
+          <option value="Nequi">Pago por Nequi</option>
+          <option value="Transferencia Bancolombia / Daviplata">Transferencia bancaria</option>
+          <option value="Contraentrega (según cobertura)">Contraentrega (según ciudad)</option>
+        </select>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Subtotal productos:</span>
+            <strong id="cartSubtotal">$0</strong>
+          </div>
+          <div class="summary-row note">
+            <span>Envío:</span>
+            <span>Por confirmar según ciudad</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-whatsapp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg> Pedir por WhatsApp
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="js/productos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
